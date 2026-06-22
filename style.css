@@ -1,0 +1,227 @@
+:root{
+  --bg:#000000;
+  --panel:#101114;
+  --panel-2:#17181c;
+  --border:#2a2c31;
+  --text:#c9d1d9;
+  --muted:#7f8794;
+  --blue:#61afef;
+  --green:#98c379;
+  --purple:#c678dd;
+  --orange:#d19a66;
+}
+*{scrollbar-color:var(--border) var(--bg);}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Inter',system-ui,sans-serif;
+  font-size:16px;
+}
+a{color:var(--blue);}
+a:hover{color:var(--purple);}
+::selection{background:var(--blue);color:#1e2127;}
+
+/* ---------- Editor tab bar ---------- */
+.editor-bar{
+  background:var(--panel);
+  border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:50;
+}
+.editor-bar .logo-mark{
+  height:34px;width:34px;
+  object-fit:contain;
+}
+.editor-tab{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.85rem;
+  color:var(--muted);
+  padding:.85rem 1.1rem;
+  border-right:1px solid var(--border);
+  text-decoration:none;
+  white-space:nowrap;
+  position:relative;
+  transition:color .15s,background .15s;
+}
+.editor-tab .ext{color:var(--border);}
+.editor-tab:hover{color:var(--text);background:var(--panel-2);}
+.editor-tab.active{color:var(--text);background:var(--panel-2);}
+.editor-tab.active::after{
+  content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--blue);
+}
+.btn-resume{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.85rem;
+  color:var(--orange);
+  border:1px solid var(--orange);
+  background:transparent;
+  border-radius:3px;
+  padding:.4rem .9rem;
+  text-decoration:none;
+  white-space:nowrap;
+  transition:background .15s,color .15s;
+}
+.btn-resume:hover{background:var(--orange);color:#1e2127;}
+
+/* ---------- Layout helpers ---------- */
+.section{padding:5.5rem 0;}
+@media (max-width:576px){.section{padding:3.5rem 0;}}
+.section-border-top{border-top:1px solid var(--border);}
+.heading-lg{
+  font-family:'JetBrains Mono',monospace;
+  font-weight:700;
+  font-size:2.5rem;
+  color:var(--text);
+  letter-spacing:-.01em;
+}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.is-visible{opacity:1;transform:none;}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none;}
+}
+
+/* ---------- Hero ---------- */
+.cursor{
+  display:inline-block;width:3px;height:1em;
+  background:var(--orange);margin-left:6px;vertical-align:-2px;
+  animation:blink 1.1s steps(1) infinite;
+}
+@keyframes blink{50%{opacity:0;}}
+.hero h1{
+  font-family:'JetBrains Mono',monospace;
+  font-weight:700;
+  font-size:3.4rem;
+  line-height:1.1;
+  letter-spacing:-.01em;
+}
+@media (max-width:768px){.hero h1{font-size:2.3rem;}}
+.hero h1 .accent{color:var(--blue);}
+.status-line{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.95rem;
+  color:var(--green);
+  margin:1rem 0 1.5rem;
+}
+.status-line .sep{color:var(--border);margin:0 .5rem;}
+.hero p.lead-text{color:var(--muted);max-width:560px;line-height:1.7;}
+.photo-panel{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:6px;
+  overflow:hidden;
+}
+.photo-panel img{display:block;width:100%;}
+.social-icons a{
+  color:var(--muted);
+  font-size:1.3rem;
+  margin-right:1.1rem;
+  transition:color .15s,transform .15s;
+  display:inline-block;
+}
+.social-icons a:hover{color:var(--blue);transform:translateY(-2px);}
+
+/* ---------- Project cards ---------- */
+.project-card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:6px;
+  overflow:hidden;
+  margin-bottom:2rem;
+}
+.project-media{position:relative;overflow:hidden;background:#000;}
+.project-media img{width:100%;display:block;}
+.carousel-btn{
+  position:absolute;top:0;bottom:0;width:15%;
+  background:transparent;border:none;color:#fff;opacity:0;
+  font-size:1.4rem;transition:opacity .15s;cursor:pointer;
+}
+.project-media:hover .carousel-btn{opacity:.7;}
+.carousel-btn:hover{opacity:1 !important;}
+.carousel-prev{left:0;}
+.carousel-next{right:0;}
+.project-title{
+  font-family:'JetBrains Mono',monospace;
+  color:var(--blue);
+  font-size:1.4rem;
+  font-weight:700;
+}
+.project-desc{color:var(--muted);line-height:1.7;}
+.project-list{list-style:none;padding:0;margin:0 0 1.25rem;}
+.project-list li{
+  position:relative;padding-left:1.3rem;margin-bottom:.6rem;line-height:1.55;color:var(--text);
+}
+.project-list li::before{
+  content:'›';position:absolute;left:0;top:0;color:var(--green);font-weight:700;
+}
+.tag{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.78rem;
+  font-weight:600;
+  padding:.32rem .65rem;
+  border-radius:4px;
+  border:1px solid;
+  display:inline-block;
+  margin:0 .4rem .4rem 0;
+  background:transparent;
+}
+.tag-fe{color:var(--blue);border-color:rgba(97,175,239,.4);background:rgba(97,175,239,.08);}
+.tag-be{color:var(--green);border-color:rgba(152,195,121,.4);background:rgba(152,195,121,.08);}
+.tag-tool{color:var(--purple);border-color:rgba(198,120,221,.4);background:rgba(198,120,221,.08);}
+
+/* ---------- Skills + Education ---------- */
+.skill-group h3{
+  font-family:'JetBrains Mono',monospace;
+  font-size:1.15rem;
+  color:var(--text);
+  margin-bottom:.9rem;
+}
+.skill-group h3 .key{color:var(--muted);}
+.years{
+  font-family:'JetBrains Mono',monospace;
+  color:var(--muted);font-size:.85rem;
+}
+
+/* ---------- Contact ---------- */
+.contact-card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:6px;
+  padding:2rem;
+}
+.contact-card .form-control{
+  background:var(--panel-2);
+  border:1px solid var(--border);
+  color:var(--text);
+  font-family:'Inter',sans-serif;
+  padding:.75rem .9rem;
+  border-radius:4px;
+}
+.contact-card .form-control:focus{
+  background:var(--panel-2);color:var(--text);
+  border-color:var(--blue);
+  box-shadow:0 0 0 .2rem rgba(97,175,239,.18);
+}
+.contact-card .form-control::placeholder{color:var(--muted);}
+.btn-send{
+  font-family:'JetBrains Mono',monospace;
+  font-weight:600;
+  background:var(--orange);
+  border:none;color:#1e2127;
+  padding:.7rem 1.5rem;
+  border-radius:4px;
+  transition:filter .15s;
+}
+.btn-send:hover{filter:brightness(1.1);color:#1e2127;}
+.form-status{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.85rem;color:var(--green);min-height:1.3rem;
+}
+
+/* ---------- Footer ---------- */
+footer{
+  border-top:1px solid var(--border);
+  padding:2.5rem 0;
+  font-family:'JetBrains Mono',monospace;
+  font-size:.85rem;
+  color:var(--muted);
+}
